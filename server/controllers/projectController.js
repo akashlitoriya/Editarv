@@ -30,8 +30,10 @@ const createProject = async (req, res) => {
       // First file is thumbnail
       if (i === 0) {
         thumbnailUrl = result.secure_url;
+      } else {
+        gallery.push({ url: result.secure_url });
       }
-      gallery.push({ url: result.secure_url });
+      
       cloudinary_public_ids.push(result.public_id);
       // Remove local file after upload
       fs.unlinkSync(file.path);
