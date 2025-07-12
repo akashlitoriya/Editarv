@@ -1,9 +1,7 @@
 const { cloudinary } = require('../config/cloudinary');
 
-async function deleteFromCloudinary(publicId, resourceType = 'auto') {
-  return cloudinary.uploader.destroy(publicId, {
-    resource_type: resourceType,
-  });
+async function deleteFromCloudinary(publicId) {
+  return cloudinary.uploader.destroy(publicId);
 }
 
 module.exports = deleteFromCloudinary;

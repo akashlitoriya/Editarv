@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { upload: multerUpload, createProject, deleteProject, fetchProjects } = require('../controllers/projectController');
+const auth = require('../middlewares/auth');
 
 /**
  * @swagger
@@ -37,7 +38,7 @@ const { upload: multerUpload, createProject, deleteProject, fetchProjects } = re
  *       500:
  *         description: Server error
  */
-router.post('/projects', multerUpload.array('files'), createProject);
+router.post('/projects', auth, multerUpload.array('files'), createProject);
 
 /**
  * @swagger
@@ -60,7 +61,7 @@ router.post('/projects', multerUpload.array('files'), createProject);
  *       500:
  *         description: Server error
  */
-router.delete('/projects/:project_Id', deleteProject);
+router.delete('/projects/:project_Id', auth, deleteProject);
 
 /**
  * @swagger

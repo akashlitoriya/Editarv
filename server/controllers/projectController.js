@@ -37,6 +37,8 @@ const createProject = async (req, res) => {
       fs.unlinkSync(file.path);
     }
 
+    const user_id = req.user.user_id;
+
     const project = new Project({
       name,
       category,
@@ -44,6 +46,7 @@ const createProject = async (req, res) => {
       gallery,
       is_enabled: is_enabled === true || is_enabled === 'true',
       cloudinary_public_ids,
+      user_id,
     });
     await project.save();
     res.status(201).json({ message: 'Project created successfully', project });
@@ -83,6 +86,9 @@ const fetchProjects = async (req, res) => {
     }
     if (typeof is_enabled !== 'undefined') {
       query.is_enabled = is_enabled === 'true' || is_enabled === true;
+    }
+    if (req.query.user_id) {
+      query.user_id = req.query.user_id;
     }
     const skip = (parseInt(page) - 1) * parseInt(limit);
     const projects = await Project.find(query)

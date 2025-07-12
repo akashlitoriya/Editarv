@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { v4: uuidv4 } = require('uuid');
 
 const UserSchema = new mongoose.Schema({
   username: {
@@ -16,6 +17,12 @@ const UserSchema = new mongoose.Schema({
   password: {
     type: String,
     required: true
+  },
+  user_id: {
+    type: String,
+    default: uuidv4,
+    unique: true,
+    required: true,
   }
 }, {
   timestamps: true

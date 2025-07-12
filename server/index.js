@@ -5,12 +5,14 @@ const connectDB = require('./config/db');
 const { swaggerUi, specs } = require('./swagger');
 const routes = require('./routes');
 const { connectCloudinary } = require('./config/cloudinary');
+const cookieParser = require('cookie-parser');
 
 const app = express();
 
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use(cookieParser());
 
 // Connect to MongoDB
 connectDB();

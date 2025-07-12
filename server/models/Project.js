@@ -45,6 +45,10 @@ const ProjectSchema = new mongoose.Schema({
     unique: true,
     required: true,
   },
+  user_id: {
+    type: String,
+    required: true,
+  },
 }, {
   timestamps: true,
   toJSON: {
