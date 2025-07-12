@@ -4,6 +4,7 @@ const cors = require('cors');
 const connectDB = require('./config/db');
 const { swaggerUi, specs } = require('./swagger');
 const routes = require('./routes');
+const { connectCloudinary } = require('./config/cloudinary');
 
 const app = express();
 
@@ -13,6 +14,7 @@ app.use(express.json());
 
 // Connect to MongoDB
 connectDB();
+connectCloudinary();
 
 // Swagger UI route
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs));
