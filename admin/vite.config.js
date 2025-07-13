@@ -17,7 +17,9 @@ export default defineConfig({
       '@lib': path.resolve(__dirname, 'src/lib'),
       '@store': path.resolve(__dirname, 'src/store'),
       '@common': path.resolve(__dirname, 'src/common'),
-      '@routes': path.resolve(__dirname, 'src/routes')
+      '@routes': path.resolve(__dirname, 'src/routes'),
+      '@pages': path.resolve(__dirname, 'src/pages'),
+      '@utils': path.resolve(__dirname, 'src/utils')
     }
   }
 })

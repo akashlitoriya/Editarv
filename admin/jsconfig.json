@@ -9,7 +9,9 @@
       "@lib/*": ["lib/*"],
       "@store/*": ["store/*"],
       "@common/*": ["common/*"],
-      "@routes/*": ["routes/*"]
+      "@routes/*": ["routes/*"],
+      "@pages/*": ["pages/*"],
+      "@utils/*": ["utils/*"]
     }
   },
   "include": ["src"]

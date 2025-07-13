@@ -1,11 +1,11 @@
 import React from 'react'
 import Login from '@common/Login'
+import { useNavigate } from 'react-router'
 
 const SecuredRoute = ({children}) => {
-    if(!document.cookie.indexOf('token=')){
-        return (
-            <Login />
-        )
+    const navigate = useNavigate();
+    if(document.cookie.indexOf('token=') == -1){
+        navigate('/login')
     }
   return children;
 }

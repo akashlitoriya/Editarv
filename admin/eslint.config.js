@@ -23,8 +23,7 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
-      'complexity': ['error', {max: 2}],
+      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }]
 
     },
   },

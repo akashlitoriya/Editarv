@@ -1,10 +1,10 @@
-import { Button } from '@/components/ui/button'
-import React from 'react'
-import toast from 'react-hot-toast'
+import { Outlet } from "react-router"
 
 const AppLayout = () => {
   return (
-    <Button variant={'secondary'} onClick={()=>toast.success("DONE")}>Hit Me</Button>
+    <div className="w-screen h-screen bg-accent-foreground flex justify-center items-center">
+      <Outlet />
+    </div>
   )
 }
 
