@@ -4,9 +4,9 @@ import { useNavigate } from 'react-router'
 
 const SecuredRoute = ({children}) => {
     const navigate = useNavigate();
-    if(document.cookie.indexOf('token=') == -1){
-        navigate('/login')
-    }
+    // if(document.cookie.indexOf('token=') == -1){
+    //     navigate('/login')
+    // }
   return children;
 }
 
