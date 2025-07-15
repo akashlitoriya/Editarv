@@ -3,7 +3,6 @@ import { IoMdAddCircle } from "react-icons/io";
 import FilePill from './FilePill';
 
 const GallerySelector = ({galleryList, handleGalleryChange, removeGalleryItem}) => {
-    console.log("GALLERY LIST : ", galleryList);
   return (
     <div className='space-y-3'>
         <label>Gallery</label>
