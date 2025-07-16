@@ -24,9 +24,9 @@ const useProjectHook = () => {
     });
     dispatch(createNewProject(formData))
     .unwrap()
-    .then((res)=> toast.success("Project created successfully"))
+    .then(()=> toast.success("Project created successfully"))
     .catch((err) =>{
-        toast.error(err.data);
+        toast.error(err?.data?.message);
         if(err.status == 401){
           navigate("/login");
         }
