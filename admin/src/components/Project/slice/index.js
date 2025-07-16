@@ -7,9 +7,9 @@ export const createNewProject = createAsyncThunk(
     `${sliceName}/createNewProject`,
     async (data, { rejectWithValue }) => {
         try{
-            return createProject(data);
+            return await createProject(data);
         } catch (err) {
-            return rejectWithValue(err.response.data);
+            return rejectWithValue(err.response);
         }
     }
 )

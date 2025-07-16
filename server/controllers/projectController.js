@@ -6,13 +6,17 @@ const fs = require('fs');
 
 // Controller for creating a project
 const createProject = async (req, res) => {
+  let uploadedFileIds = [];
   try {
     const { name, category, is_enabled } = req.body;
     if (!name || !category) {
       return res.status(400).json({ message: 'Name and category are required.' });
     }
-    if (!req.files || req.files.length === 0) {
-      return res.status(400).json({ message: 'At least one file is required.' });
+    if (!req.files || req.files.gallery.length === 0) {
+      return res.status(400).json({ message: 'At least one file is required in gallery.' });
+    }
+    if (!req.files.thumbnail) {
+      return res.status(400).json({ message: 'thumbnail is required.' });
     }
     const validCategories = ['video-editing', 'cgi', 'motion-graphics'];
     if (!validCategories.includes(category)) {
@@ -21,20 +25,17 @@ const createProject = async (req, res) => {
 
     // Upload files to Cloudinary
     const gallery = [];
-    let thumbnailUrl = '';
     const cloudinary_public_ids = [];
-    for (let i = 0; i < req.files.length; i++) {
-      const file = req.files[i];
+    const thumbnailUploadRes = await uploadToCloudinary(req.files.thumbnail[0].path, 'image');
+    cloudinary_public_ids.push(thumbnailUploadRes.public_id);
+    uploadedFileIds.push(thumbnailUploadRes.public_id);
+    for (let i = 0; i < req.files.gallery.length; i++) {
+      const file = req.files.gallery[i];
       const resourceType = file.mimetype.startsWith('image') ? 'image' : 'video';
       const result = await uploadToCloudinary(file.path, resourceType);
-      // First file is thumbnail
-      if (i === 0) {
-        thumbnailUrl = result.secure_url;
-      } else {
-        gallery.push({ url: result.secure_url });
-      }
-      
+      gallery.push({ url: result.secure_url });
       cloudinary_public_ids.push(result.public_id);
+      uploadedFileIds.push(result.public_id);
       // Remove local file after upload
       fs.unlinkSync(file.path);
     }
@@ -44,7 +45,7 @@ const createProject = async (req, res) => {
     const project = new Project({
       name,
       category,
-      thumbnail: thumbnailUrl,
+      thumbnail: thumbnailUploadRes.secure_url,
       gallery,
       is_enabled: is_enabled === true || is_enabled === 'true',
       cloudinary_public_ids,
@@ -53,6 +54,24 @@ const createProject = async (req, res) => {
     await project.save();
     res.status(201).json({ message: 'Project created successfully', project });
   } catch (error) {
+    // Clean up all files in uploads directory if error occurs
+    try {
+      for (const item of uploadedFileIds){
+        await deleteFromCloudinary(item);
+      }
+      const uploadsDir = __dirname.replace('controllers', 'uploads');
+      const files = fs.readdirSync(uploadsDir);
+      for (const file of files) {
+        const filePath = `${uploadsDir}/${file}`;
+        try {
+          fs.unlinkSync(filePath);
+        } catch (err) {
+          console.error('Failed to clean up file:', filePath, err);
+        }
+      }
+    } catch (cleanupErr) {
+      console.error('Failed to clean up uploads directory:', cleanupErr);
+    }
     res.status(500).json({ message: 'Server error', error: error.message });
   }
 };

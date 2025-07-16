@@ -38,7 +38,10 @@ const auth = require('../middlewares/auth');
  *       500:
  *         description: Server error
  */
-router.post('/projects', auth, multerUpload.array('files'), createProject);
+router.post('/projects', auth, multerUpload.fields([
+    { name: 'thumbnail', maxCount: 1 },
+    { name: 'gallery', maxCount: 8 }
+]), createProject);
 
 /**
  * @swagger

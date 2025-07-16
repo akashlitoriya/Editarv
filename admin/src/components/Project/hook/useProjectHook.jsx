@@ -1,19 +1,36 @@
 import React, { useState } from 'react'
 import { useDispatch } from 'react-redux';
 import { createNewProject } from '../slice';
+import { toast } from 'react-hot-toast'
+import { useNavigate } from 'react-router';
 
 const useProjectHook = () => {
   const [galleryList, setGalleryList] = useState([]);
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const handleFormSubmit = (data) => {
-    const formData = new FormData;
+    const formData = new FormData();
     formData.append("is_enabled", data.is_enabled);
-    formData.append("project_name", data.project_name);
+    formData.append("name", data.project_name);
     formData.append("category", data.category);
-    galleryList.unshift(data.thumbnail[0]);
-    formData.append("gallery", galleryList);
-    dispatch(createNewProject(formData));
+    // If thumbnail is a File, append as binary
+    if (data.thumbnail && data.thumbnail) {
+      formData.append("thumbnail", data.thumbnail[0], data.thumbnail[0].name);
+    }
+    // Append each gallery file as binary
+    galleryList.forEach(file => {
+      formData.append("gallery", file, file.name);
+    });
+    dispatch(createNewProject(formData))
+    .unwrap()
+    .then((res)=> toast.success("Project created successfully"))
+    .catch((err) =>{
+        toast.error(err.data);
+        if(err.status == 401){
+          navigate("/login");
+        }
+    });
   }
 
   const handleGalleryChange = (e) => {
