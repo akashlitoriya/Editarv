@@ -32,7 +32,6 @@ module.exports = (req, res, next) => {
     req.user = decoded;
     next();
   } catch (err) {
-    console.log('ERROR in auth middleware : ', err);
     return res.status(401).json({ message: 'Invalid or expired token.' });
   }
 };

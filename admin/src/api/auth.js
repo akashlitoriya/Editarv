@@ -7,8 +7,6 @@ export const login = async(data, handleError) => {
     } catch (err) {
         if (handleError) {
             handleError(err);
-        } else {
-            console.log(err);
         }
     }
 }

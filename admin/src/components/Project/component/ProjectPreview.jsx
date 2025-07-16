@@ -2,7 +2,6 @@ import React, { useMemo } from "react";
 import { GoFileMedia } from "react-icons/go";
 
 const ProjectPreview = ({ galleryList }) => {
-  console.log("GALLERY LIST : ", galleryList);
   const renderEmpty = () => (
     <div className="flex flex-col justify-center items-center gap-2">
       <GoFileMedia className="text-5xl mx-auto" />

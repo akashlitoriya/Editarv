@@ -3,6 +3,7 @@ import Login from "@/common/Login";
 import SecuredRoute from "@/common/SecuredRoute";
 import CreateProject from "@/pages/CreateProject";
 import Home from "@/pages/Home";
+import ListProjects from "@/pages/ListProjects";
 
 const Routes = [
     {
@@ -28,6 +29,10 @@ const Routes = [
                         <CreateProject />
                     </SecuredRoute>
                 )
+            },
+            {
+                path: "projects",
+                element: <ListProjects />
             }
         ]
     }

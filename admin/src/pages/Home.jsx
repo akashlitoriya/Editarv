@@ -1,5 +1,5 @@
 import React from 'react'
-import { tabs } from '@pages/constants'
+import { tabs } from '@/constants/constants'
 import { useNavigate } from 'react-router'
 import { Button } from '@/components/ui/button';
 
