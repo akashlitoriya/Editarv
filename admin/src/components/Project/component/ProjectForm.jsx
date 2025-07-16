@@ -12,9 +12,10 @@ import {
 import GallerySelector from './gallerySelector'
 import { useForm, Controller } from 'react-hook-form'
 import { Button } from '@/components/ui/button'
-import useProjectHook from '../hook/useProjectHook'
+import { getProjectLoading } from '@/components/Project/slice/selectors'
+import { useSelector } from 'react-redux'
 
-const ProjectForm = () => {
+const ProjectForm = ({ projectHookData }) => {
   const { register, handleSubmit, control, formState: { errors } } = useForm({
     defaultValues: {
       project_name: "",
@@ -25,13 +26,14 @@ const ProjectForm = () => {
     }
   });
 
-  const { galleryList, handleFormSubmit, handleGalleryChange, removeGalleryItem} = useProjectHook()
+  const { galleryList, handleFormSubmit, handleGalleryChange, removeGalleryItem} = projectHookData;
+  const loading = useSelector(getProjectLoading);
   
 
   return (
     <form className='flex flex-col gap-3' onSubmit={handleSubmit(handleFormSubmit)}>
       <div className='flex justify-between items-center'>
-        <h1 className='text-center font-semibold sm:text-xl text-md'>Create Project</h1>
+        <h1 className='text-center font-bold sm:text-2xl text-lg'>Create Project</h1>
         <Controller
           name='is_enabled'
           control={control}
@@ -67,7 +69,7 @@ const ProjectForm = () => {
         {errors.thumbnail && <span className='text-red-500 text-sm'>Thumbnail is required</span>}
       </div>
       <GallerySelector galleryList={galleryList} handleGalleryChange={handleGalleryChange} removeGalleryItem={removeGalleryItem}/>
-      <Button className="w-full" variant="default" type="submit">Submit</Button>
+      <Button className="w-full" variant="default" disabled={loading} type="submit">Submit</Button>
     </form>
   )
 }
