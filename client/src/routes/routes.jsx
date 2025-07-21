@@ -1,4 +1,5 @@
 import AppLayout from "@common/AppLayout";
+import HomePage from "@pages/Home"
 
 export const routes = [
     {
@@ -7,7 +8,7 @@ export const routes = [
         children: [
             {
                 path: '',
-                element: <h1 className="">Home Page</h1>
+                element: <HomePage />
             },
             {
                 path: 'services',
