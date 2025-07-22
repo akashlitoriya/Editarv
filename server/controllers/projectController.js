@@ -15,7 +15,7 @@ const createProject = async (req, res) => {
     if (!req?.files || (!req.files.gallery || req.files.gallery.length === 0)) {
       return res.status(400).json({ message: 'At least one file is required in gallery.' });
     }
-    if (req.files?.gallery?.[0].mimetype.startsWith('image') && !req.files.thumbnail) {
+    if (!req.files?.gallery?.[0].mimetype.startsWith('image') && !req.files.thumbnail) {
       return res.status(400).json({ message: 'thumbnail is required.' });
     }
     const validCategories = ['video-editing', 'cgi', 'motion-graphics'];
@@ -27,7 +27,7 @@ const createProject = async (req, res) => {
     const gallery = [];
     const cloudinary_public_ids = [];
     let thumbnailUploadRes = null;
-    if (req.files.gallery[0].mimetype.startsWith('image') && req.files.thumbnail && req.files.thumbnail.length > 0) {
+    if (!req.files.gallery[0].mimetype.startsWith('image') && req.files.thumbnail && req.files.thumbnail.length > 0) {
       thumbnailUploadRes = await uploadToCloudinary(req.files.thumbnail[0].path, 'image');
       cloudinary_public_ids.push(thumbnailUploadRes.public_id);
       uploadedFileIds.push(thumbnailUploadRes.public_id);
