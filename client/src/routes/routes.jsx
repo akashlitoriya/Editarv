@@ -1,5 +1,6 @@
 import AppLayout from "@common/AppLayout";
 import HomePage from "@pages/Home"
+import ProjectsPage from "@pages/Projects";
 
 export const routes = [
     {
@@ -16,7 +17,7 @@ export const routes = [
             },
             {
                 path: 'projects',
-                element: <h1>Projects Page</h1>
+                element: <ProjectsPage />
             },
             {
                 path: 'testimonials',

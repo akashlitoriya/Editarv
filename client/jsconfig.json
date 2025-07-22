@@ -9,6 +9,7 @@
       "@pages/*": ["pages/*"],
       "@routes/*": ["routes/*"],
       "@common/*": ["common/*"],
+      "@utils/*": ["utils/*"],
     }
   },
   "include": ["src"]
