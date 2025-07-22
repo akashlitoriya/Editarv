@@ -51,14 +51,14 @@ const NavLinks = ({ isOpen, toggleMenu }) => {
     <section
       className={`w-screen md:w-fit h-screen md:h-full absolute md:static top-0 ${
         isOpen ? "right-0" : "-right-full"
-      } transition-all duration-300 z-10`}
+      } transition-all duration-300 z-50 bg-black md:bg-transparent`}
     >
       <motion.ul
         variants={containerVariants}
         initial="exit"
         animate={ isOpen || window.innerWidth > 768 ? "enter" : "exit" }
         exit="exit"
-        className="w-full h-full flex flex-col md:flex-row gap-0 md:gap-4 items-center justify-center bg-black md:bg-transparent font-inter"
+        className="w-full h-full flex flex-col md:flex-row gap-0 md:gap-4 items-center justify-center font-inter"
       >
         {navLinks.map((link) => (
           <motion.li

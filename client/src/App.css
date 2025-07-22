@@ -3,5 +3,6 @@
 
 @theme {
     --font-inter: 'Inter', sans-serif;
-    --color-primary-yellow: #F6B54B
+    --color-primary-yellow: #F6B54B;
+    --drop-shadow-glow: 1px 1px 10px #fff;
 }

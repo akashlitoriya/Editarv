@@ -14,7 +14,7 @@ const Navbar = () => {
     </Link>
   );
   return (
-    <section className="fixed top-0 left-0 w-full">
+    <section className="fixed top-0 left-0 w-full z-50">
       <section className="w-full max-w-7xl h-16 mx-auto px-4 flex justify-between items-center bg-transparent">
         {logo()}
         <section>
