@@ -12,10 +12,10 @@ const createProject = async (req, res) => {
     if (!name || !category) {
       return res.status(400).json({ message: 'Name and category are required.' });
     }
-    if (!req.files || req.files.gallery.length === 0) {
+    if (!req?.files || (!req.files.gallery || req.files.gallery.length === 0)) {
       return res.status(400).json({ message: 'At least one file is required in gallery.' });
     }
-    if (!req.files.thumbnail) {
+    if (req.files?.gallery?.[0].mimetype.startsWith('image') && !req.files.thumbnail) {
       return res.status(400).json({ message: 'thumbnail is required.' });
     }
     const validCategories = ['video-editing', 'cgi', 'motion-graphics'];
@@ -26,9 +26,13 @@ const createProject = async (req, res) => {
     // Upload files to Cloudinary
     const gallery = [];
     const cloudinary_public_ids = [];
-    const thumbnailUploadRes = await uploadToCloudinary(req.files.thumbnail[0].path, 'image');
-    cloudinary_public_ids.push(thumbnailUploadRes.public_id);
-    uploadedFileIds.push(thumbnailUploadRes.public_id);
+    let thumbnailUploadRes = null;
+    if (req.files.gallery[0].mimetype.startsWith('image') && req.files.thumbnail && req.files.thumbnail.length > 0) {
+      thumbnailUploadRes = await uploadToCloudinary(req.files.thumbnail[0].path, 'image');
+      cloudinary_public_ids.push(thumbnailUploadRes.public_id);
+      uploadedFileIds.push(thumbnailUploadRes.public_id);
+    }
+    
     for (let i = 0; i < req.files.gallery.length; i++) {
       const file = req.files.gallery[i];
       const resourceType = file.mimetype.startsWith('image') ? 'image' : 'video';
@@ -45,11 +49,12 @@ const createProject = async (req, res) => {
     const project = new Project({
       name,
       category,
-      thumbnail: thumbnailUploadRes.secure_url,
+      thumbnail: thumbnailUploadRes?.secure_url,
       gallery,
       is_enabled: is_enabled === true || is_enabled === 'true',
       cloudinary_public_ids,
       user_id,
+      file_type: req?.files?.gallery?.[0]?.mimetype?.startsWith('image') ? 'image' : 'video',
     });
     await project.save();
     res.status(201).json({ message: 'Project created successfully', project });

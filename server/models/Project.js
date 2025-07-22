@@ -20,7 +20,6 @@ const ProjectSchema = new mongoose.Schema({
   },
   thumbnail: {
     type: String,
-    required: true,
   },
   gallery: {
     type: [galleryItemSchema],
@@ -47,6 +46,11 @@ const ProjectSchema = new mongoose.Schema({
   },
   user_id: {
     type: String,
+    required: true,
+  },
+  file_type: {
+    type: String,
+    enum: ['image', 'video'],
     required: true,
   },
 }, {
