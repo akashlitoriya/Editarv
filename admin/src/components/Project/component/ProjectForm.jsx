@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { Switch } from '@/components/ui/switch'
 import { Label } from '@/components/ui/label'
 import { Input } from '@/components/ui/input'
@@ -16,18 +16,58 @@ import { getProjectLoading } from '@/components/Project/slice/selectors'
 import { useSelector } from 'react-redux'
 
 const ProjectForm = ({ projectHookData }) => {
-  const { register, handleSubmit, control, formState: { errors } } = useForm({
+  const [fileType, setFileType] = useState(null);
+  const [showGallery, setShowGallery] = useState(false);
+  
+  const { register, handleSubmit, control, formState: { errors }, watch } = useForm({
     defaultValues: {
       project_name: "",
       thumbnail: null,
       gallery: [],
       is_enabled: false,
-      category: ""
+      category: "",
+      mainFile: null
     }
   });
 
   const { galleryList, handleFormSubmit, handleGalleryChange, removeGalleryItem} = projectHookData;
   const loading = useSelector(getProjectLoading);
+  const mainFile = watch('mainFile');
+  
+  // Detect file type when mainFile changes
+  useEffect(() => {
+    if (mainFile && mainFile.length > 0) {
+      const file = mainFile[0];
+      const isVideo = file.type.startsWith('video/');
+      setFileType(isVideo ? 'video' : 'image');
+      setShowGallery(true);
+    } else {
+      setFileType(null);
+      setShowGallery(false);
+    }
+  }, [mainFile]);
+
+  // Store previous main file for comparison
+  const prevMainFileRef = useRef(null);
+
+  // Handle adding the main file to gallery only when it changes from previous value
+  useEffect(() => {
+    if (mainFile && mainFile.length > 0) {
+      const fileToAdd = mainFile[0];
+      
+      // Only process if the file is different from the previous one
+      if (prevMainFileRef.current !== fileToAdd.name) {
+        prevMainFileRef.current = fileToAdd.name;
+        
+        // Only add to gallery if this file isn't already there
+        const isFileAlreadyInGallery = galleryList.some(file => file.name === fileToAdd.name);
+        if (!isFileAlreadyInGallery) {
+          // Add file to gallery
+          handleGalleryChange({ target: { files: mainFile } });
+        }
+      }
+    }
+  }, [mainFile, galleryList, handleGalleryChange]);
   
 
   return (
@@ -63,12 +103,44 @@ const ProjectForm = ({ projectHookData }) => {
           </Select>
         )}
       />
+      
+      {/* Main File Input for Image/Video */}
       <div className='space-y-3'>
-        <Label htmlFor="thumbnail">Thumbnail</Label>
-        <Input type="file" id="thumbnail" placeholder="Thumbnail" accept="image/png, image/jpeg, image/jpg" {...register("thumbnail", { required: true })} />
-        {errors.thumbnail && <span className='text-red-500 text-sm'>Thumbnail is required</span>}
+        <Label htmlFor="mainFile">Upload Media (Image or Video)</Label>
+        <Input 
+          type="file" 
+          id="mainFile" 
+          placeholder="Upload Image or Video" 
+          accept="image/png, image/jpeg, image/jpg, video/mp4, video/mpeg, video/quicktime" 
+          {...register("mainFile", { required: true })}
+        />
+        {errors.mainFile && <span className='text-red-500 text-sm'>Main media file is required</span>}
       </div>
-      <GallerySelector galleryList={galleryList} handleGalleryChange={handleGalleryChange} removeGalleryItem={removeGalleryItem}/>
+      
+      {/* Thumbnail Input - Only visible for video files */}
+      {fileType === 'video' && (
+        <div className='space-y-3'>
+          <Label htmlFor="thumbnail">Thumbnail</Label>
+          <Input 
+            type="file" 
+            id="thumbnail" 
+            placeholder="Thumbnail" 
+            accept="image/png, image/jpeg, image/jpg" 
+            {...register("thumbnail", { required: fileType === 'video' })} 
+          />
+          {errors.thumbnail && <span className='text-red-500 text-sm'>Thumbnail is required for videos</span>}
+        </div>
+      )}
+      
+      {/* Gallery Selector - Only visible after a main file is selected */}
+      {showGallery && (
+        <GallerySelector 
+          galleryList={galleryList} 
+          handleGalleryChange={handleGalleryChange} 
+          removeGalleryItem={removeGalleryItem}
+        />
+      )}
+      
       <Button className="w-full" variant="default" disabled={loading} type="submit">Submit</Button>
     </form>
   )
