@@ -4,7 +4,7 @@ import ProjectsContainers from '@components/Projects/components/ProjectsContaine
 
 const index = () => {
   return (
-    <section className='w-full h-full pt-20 md:pt-28 bg-black flex flex-col gap-6'>
+    <section className='min-h-screen w-full h-fit pt-20 pb-5 md:pt-28 bg-black flex flex-col gap-6'>
       {
         PROJECTS_CATEGORIES.map((category) => (
           <ProjectsContainers 

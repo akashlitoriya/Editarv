@@ -1,6 +1,7 @@
 import AppLayout from "@common/AppLayout";
 import HomePage from "@pages/Home"
 import ProjectsPage from "@pages/Projects";
+import CGI from "@pages/CGI";
 
 export const routes = [
     {
@@ -34,6 +35,18 @@ export const routes = [
             {
                 path: 'contact',
                 element: <h1>Contact Page</h1>
+            },
+            {
+                path: 'projects/video-editing',
+                element: <CGI />
+            },
+            {
+                path: 'projects/cgi',
+                element: <CGI />
+            },
+            {
+                path: 'projects/motion-graphics',
+                element: <CGI />
             }
         ]
     }

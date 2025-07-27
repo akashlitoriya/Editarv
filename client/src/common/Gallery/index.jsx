@@ -16,17 +16,17 @@ const Gallery = ({ data, isLoading, category_key, error, isShowTitle=false }) =>
             project={project}
             key={project.project_Id}
             onClick={() => setCurrentCard(project)}
-            cardClassname={" "}
+            cardClassname={isShowTitle ? " h-80" : "h-40"}
           />
         ))}
       </div>
     ),
-    [data?.projects]
+    [data?.projects, isShowTitle]
   );
   return (
-    <div>
+    <div className="w-full">
         { isShowTitle && (
-            <h2 className="text-primary-yellow text-sm md:text-md uppercase mb-4">
+            <h2 className="w-fit text-lg md:text-md uppercase border mx-auto px-4 py-2 rounded-lg bg-neutral-50 mb-10 font-semibold text-neutral-800">
                 {category_key}
             </h2>
         )}
