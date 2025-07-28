@@ -2,6 +2,7 @@ import AppLayout from "@common/AppLayout";
 import HomePage from "@pages/Home"
 import ProjectsPage from "@pages/Projects";
 import CGI from "@pages/CGI";
+import Service from "@pages/Service";
 
 export const routes = [
     {
@@ -14,7 +15,7 @@ export const routes = [
             },
             {
                 path: 'services',
-                element: <h1>Services Page</h1>
+                element: <Service />
             },
             {
                 path: 'projects',
