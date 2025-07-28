@@ -4,8 +4,20 @@ require('dotenv').config();
 
 /**
  * Handle contact form submission
+ * 
+ * This controller handles POST requests to the /api/v1/contact endpoint.
+ * It validates that an email is provided, then sends two emails:
+ * 1. A confirmation email to the user who submitted the contact form
+ * 2. A notification email to the admin with the user's email
+ * 
  * @param {Object} req - Express request object
+ * @param {Object} req.body - Request body
+ * @param {string} req.body.email - Email address from contact form
  * @param {Object} res - Express response object
+ * 
+ * @returns {Object} JSON response indicating success or failure
+ * 
+ * @throws {Error} - If email sending fails
  */
 const handleContact = async (req, res) => {
   try {

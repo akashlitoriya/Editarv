@@ -1,12 +1,18 @@
 /**
  * Email templates for different types of emails
  * @module utils/emailTemplates
+ * @description Provides HTML templates for various email types used throughout the application
  */
 
 /**
  * Generate user contact confirmation email template
- * @param {Object} options - Template options
- * @returns {string} - HTML email content
+ * This template is sent to users when they submit a contact form
+ * 
+ * @returns {string} - HTML email content with confirmation message
+ * 
+ * @example
+ * const htmlContent = contactConfirmationTemplate();
+ * await sendMail(userEmail, 'Thank you for contacting us', htmlContent);
  */
 const contactConfirmationTemplate = () => {
   return `
@@ -29,9 +35,15 @@ const contactConfirmationTemplate = () => {
 
 /**
  * Generate admin notification email template for contact requests
+ * This template is sent to administrators when a user submits a contact form
+ * 
  * @param {Object} options - Template options
- * @param {string} options.email - User's email address
- * @returns {string} - HTML email content
+ * @param {string} options.email - User's email address who submitted the contact form
+ * @returns {string} - HTML email content with notification about the contact request
+ * 
+ * @example
+ * const htmlContent = contactNotificationTemplate({ email: 'user@example.com' });
+ * await sendMail(adminEmail, 'New Contact Request', htmlContent);
  */
 const contactNotificationTemplate = ({ email }) => {
   return `
