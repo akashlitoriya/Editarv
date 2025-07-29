@@ -2,6 +2,7 @@ import React from 'react'
 import { PRICING } from '@components/Pricing/constants'
 import Cards from '@components/Services/Cards'
 import PriceImg from '@assets/pricing.png'
+import Contact from '../Contact'
 
 const index = () => {
   return (
@@ -16,7 +17,9 @@ const index = () => {
                 ))
             }
         </div>
+        
       </section>
+      <Contact />
     </div>
   )
 }

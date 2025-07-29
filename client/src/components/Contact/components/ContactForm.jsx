@@ -5,7 +5,7 @@ import useContact from '@components/Contact/hooks/useContact';
 const ContactForm = () => {
     const { email, setEmail, handleSubmit, isLoading } = useContact();
   return (
-    <form className='w-full md:w-1/3 mx-auto bg-neutral-900 rounded-lg px-3 py-2 flex justify-between items-center'>
+    <form className='w-full mx-auto bg-neutral-900 rounded-lg px-3 py-2 flex justify-between items-center'>
         <input 
           type='email' 
           placeholder='edvia@company.com' 
