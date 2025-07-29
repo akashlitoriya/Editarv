@@ -1,9 +1,20 @@
-import React from 'react'
-import { motion } from 'motion/react'
+import React from 'react';
+import { motion } from 'motion/react';
+import HeroImg from '@assets/Hero.png';
 
 const index = () => {
   return (
-    <div className='w-full h-full bg-black pt-16 flex flex-col items-center justify-center gap-6 z-0'>
+    <div className="w-full h-full pt-16 bg-black flex flex-col items-center justify-center gap-6 z-0 relative">
+      {/* Background image with opacity */}
+      <div 
+        className="absolute inset-0 z-0" 
+        style={{ 
+          backgroundImage: `url(${HeroImg})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          opacity: 0.1 // 10% opacity
+        }}
+      ></div>
       <motion.h1
         initial={{
           filter: "drop-shadow(0 0 0px #fff)"
@@ -16,12 +27,11 @@ const index = () => {
           repeatType: "reverse",
           ease: "easeInOut"
         }}
-        className='sm:text-8xl text-6xl text-white tracking-wider uppercase'
-        style={{ zIndex: 0 }}
+        className='sm:text-8xl text-6xl text-white tracking-wider uppercase relative z-10'
       >
         Editarv
       </motion.h1>
-      <p className='text-primary-yellow text-sm sm:text-lg uppercase' style={{ zIndex: 0 }}>
+      <p className='text-primary-yellow text-sm sm:text-lg uppercase relative z-10'>
         Motion and 3D works
       </p>
     </div>
