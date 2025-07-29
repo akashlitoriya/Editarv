@@ -9,7 +9,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import GallerySelector from './gallerySelector'
+import GallerySelector from '@/components/Project/component/GallerySelector'
 import { useForm, Controller } from 'react-hook-form'
 import { Button } from '@/components/ui/button'
 import { getProjectLoading } from '@/components/Project/slice/selectors'
