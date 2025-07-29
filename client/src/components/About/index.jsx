@@ -7,7 +7,13 @@ const About = () => {
       <section className="max-w-7xl mx-auto px-4 space-y-10">
         <section>
           <h1 className="text-primary-yellow text-xl uppercase">About</h1>
-          <p className="text-neutral-400">{ABOUT_CONTENT}</p>
+          <div className="text-neutral-400">
+            {ABOUT_CONTENT.map((paragraph, index) => (
+              <p key={index} className="mb-4">
+                {paragraph}
+              </p>
+            ))}
+          </div>
         </section>
         <section>
             <h1 className="text-primary-yellow text-xl uppercase">Team</h1>
