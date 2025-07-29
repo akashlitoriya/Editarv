@@ -5,6 +5,7 @@ import CGI from "@pages/CGI";
 import Service from "@pages/Service";
 import PricingPage from "@pages/Pricing";
 import ContactPage from "@pages/Contact";
+import AboutPage from "@pages/About";
 
 export const routes = [
     {
@@ -33,7 +34,7 @@ export const routes = [
             },
             {
                 path: 'about',
-                element: <h1>About Page</h1>
+                element: <AboutPage />
             },
             {
                 path: 'contact',
