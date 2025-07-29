@@ -23,9 +23,9 @@ const ProjectAlbum = ({ project, onClose }) => {
   }
   return (
     <div 
-      className="fixed top-0 left-0 min-w-screen w-full min-h-screen h-full flex justify-center items-center"
+      className="fixed top-0 left-0 min-w-screen w-full min-h-screen h-full flex justify-center items-center z-50"
     >
-      <div className="absolute top-0 left-0 w-full h-full bg-black/50 backdrop-blur-md z-30" onClick={handleOutsideClick}></div>
+      <div className="absolute top-0 left-0 w-full h-full bg-black/50 backdrop-blur-md" onClick={handleOutsideClick}></div>
       <motion.div 
         className="w-11/12 sm:w-fit sm:h-3/5 z-50 flex flex-col gap-3" 
         layoutId={`project-${project.project_Id}`} 

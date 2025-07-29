@@ -25,10 +25,6 @@ export const routes = [
                 element: <ProjectsPage />
             },
             {
-                path: 'testimonials',
-                element: <h1>Testimonials Page</h1>
-            },
-            {
                 path: 'pricing',
                 element: <PricingPage />
             },

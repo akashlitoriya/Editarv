@@ -23,7 +23,7 @@ const ProjectSlider = ({children, onSlideChange}) => {
           initial="hidden" 
           animate="visible"
           custom={2} 
-          className='p-2 border border-neutral-50 rounded-full cursor-pointer hover:bg-neutral-50 hover:text-neutral-800 transition-all duration-150'
+          className='p-1 sm:p-2 border border-neutral-50 rounded-full cursor-pointer hover:bg-neutral-50 hover:text-neutral-800 transition-all duration-150'
         >
           <IoIosArrowBack />
         </motion.button>
@@ -34,7 +34,7 @@ const ProjectSlider = ({children, onSlideChange}) => {
           initial="hidden" 
           animate="visible"
           custom={2} 
-          className='p-2 border border-neutral-50 rounded-full cursor-pointer hover:bg-neutral-50 hover:text-neutral-800 transition-all duration-150'
+          className='p-1 sm:p-2 border border-neutral-50 rounded-full cursor-pointer hover:bg-neutral-50 hover:text-neutral-800 transition-all duration-150'
         >
           <IoIosArrowForward />
         </motion.button>
