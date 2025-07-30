@@ -47,21 +47,20 @@ const ProjectAlbum = ({ project, onClose }) => {
         onClick={handleOutsideClick}
       ></div>
       <motion.div
-        className="z-50 flex flex-col gap-3  p-2 rounded-lg max-w-[80vw] sm:max-w-[60vw] max-h-[90vh]"
+        className="z-50 flex flex-col gap-3 p-2 rounded-lg max-w-[100vw] sm:max-w-[60vw] max-h-fit sm:max-h-[90vh]"
         layoutId={`project-${project.project_Id}`}
-        ref={elementRef}
-        onClick={(e) => e.stopPropagation()} // Prevent clicks inside the content from closing
+        onClick={handleOutsideClick}
       >
         <ProjectSlider onSlideChange={handleSlideChange}>
-          <div className="rounded-lg flex relative justify-center items-center overflow-hidden">
+          <div className="max-w-[100vw] sm:max-w-[60vw] max-h-[60vh] sm:max-h-[90vh] w-screen h-screen rounded-lg flex relative justify-center items-center overflow-hidden">
             <AnimatePresence initial={false} custom={direction}>
               {project.file_type === "image" || projectIndex !== 0 ? (
                 <motion.img
+                  ref={elementRef}
                   key={page}
                   src={project.gallery[projectIndex].url}
                   alt={project.title}
-                  className="absolute object-cover max-h-[80vh] rounded-lg"
-                  onClick={(e) => e.stopPropagation()} // Prevent closing when clicking the image
+                  className="absolute object-cover sm:max-h-[80vh] rounded-lg"
                   variants={slideVariant}
                   initial="enter"
                   animate="center"
@@ -74,9 +73,10 @@ const ProjectAlbum = ({ project, onClose }) => {
                 />
               ) : (
                 <motion.video
+                  ref={elementRef}
                   key={page}
                   src={project.gallery[projectIndex].url}
-                  className="object-cover max-h-[80vh] rounded-lg"
+                  className="absolute object-cover max-h-[80vh] rounded-lg"
                   autoPlay
                   loop
                   playsInline

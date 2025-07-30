@@ -16,9 +16,9 @@ const buttonVariants = {
 
 const ProjectSlider = ({children, onSlideChange}) => {
   return (
-    <div className='w-full h-full flex items-center justify-center text-neutral-50 gap-1 sm:gap-4'>
+    <div className='w-full h-full flex items-center justify-center text-neutral-50 gap-1 sm:gap-4 z-50'>
         <motion.button 
-          onClick={() => onSlideChange(-1)}
+          onClick={(event) => {event.stopPropagation(); onSlideChange(-1)}}
           variants={buttonVariants} 
           initial="hidden" 
           animate="visible"
@@ -29,7 +29,7 @@ const ProjectSlider = ({children, onSlideChange}) => {
         </motion.button>
         {children}
         <motion.button 
-          onClick={() => onSlideChange(1)}
+          onClick={(event) => {event.stopPropagation(); onSlideChange(1)}}
           variants={buttonVariants} 
           initial="hidden" 
           animate="visible"
