@@ -1,25 +1,32 @@
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import ProjectSlider from "./ProjectSlider";
+import { wrap } from "framer-motion";
 
 const slideVariant = {
-  enter: () => {
+  enter: (direction) => {
     return {
-      opacity: 0
+      x: direction > 0 ? 1000 : -1000,
+      opacity: 0,
     };
   },
   center: {
-    opacity: 1
+    zIndex: 1,
+    x: 0,
+    opacity: 1,
   },
-  exit: () => {
+  exit: (direction) => {
     return {
-      opacity: 0
+      zIndex: 0,
+      x: direction < 0 ? 1000 : -1000,
+      opacity: 0,
     };
-  }
-}
+  },
+};
 
 const ProjectAlbum = ({ project, onClose }) => {
   const [[page, direction], setPage] = useState([0, 0]);
+  const projectIndex = wrap(0, project.gallery.length, page);
   const elementRef = useRef(null);
 
   const handleOutsideClick = (event) => {
@@ -31,9 +38,7 @@ const ProjectAlbum = ({ project, onClose }) => {
 
   // Function to handle slide change
   const handleSlideChange = (direction) => {
-    if (page == 0 && direction < 0) setPage([project.gallery.length - 1, direction]);
-    else if (page == project.gallery.length - 1 && direction > 0) setPage([0, direction]);
-    else setPage([page + direction, direction]);
+    setPage([page + direction, direction]);
   };
   return (
     <div className="fixed top-0 left-0 min-w-screen w-screen min-h-screen h-screen flex justify-center items-center z-50">
@@ -50,26 +55,27 @@ const ProjectAlbum = ({ project, onClose }) => {
         <ProjectSlider onSlideChange={handleSlideChange}>
           <div className="rounded-lg flex relative justify-center items-center overflow-hidden">
             <AnimatePresence initial={false} custom={direction}>
-              {project.file_type === "image" || page !== 0 ? (
+              {project.file_type === "image" || projectIndex !== 0 ? (
                 <motion.img
                   key={page}
-                  src={project.gallery[page].url}
+                  src={project.gallery[projectIndex].url}
                   alt={project.title}
-                  className="object-cover max-h-[80vh] rounded-lg"
+                  className="absolute object-cover max-h-[80vh] rounded-lg"
                   onClick={(e) => e.stopPropagation()} // Prevent closing when clicking the image
                   variants={slideVariant}
                   initial="enter"
                   animate="center"
                   exit="exit"
+                  custom={direction}
                   transition={{
                     x: { type: "spring", stiffness: 300, damping: 30 },
-                    opacity: { duration: 0.2 },
+                    opacity: { duration: 0.6, ease:"linear" },
                   }}
                 />
               ) : (
                 <motion.video
                   key={page}
-                  src={project.gallery[page].url}
+                  src={project.gallery[projectIndex].url}
                   className="object-cover max-h-[80vh] rounded-lg"
                   autoPlay
                   loop
@@ -79,9 +85,10 @@ const ProjectAlbum = ({ project, onClose }) => {
                   initial="enter"
                   animate="center"
                   exit="exit"
+                  custom={direction}
                   transition={{
                     x: { type: "spring", stiffness: 300, damping: 30 },
-                    opacity: { duration: 0.2 },
+                    opacity: { duration: 0.6, ease:"linear" },
                   }}
                 />
               )}
