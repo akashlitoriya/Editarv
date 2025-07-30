@@ -12,10 +12,6 @@ export const navLinks = [
         path: "services",
     },
     {
-        name: "Testimonials",
-        path: "testimonials",
-    },
-    {
         name: "Pricing",
         path: "pricing",
     },
