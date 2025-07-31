@@ -31,7 +31,7 @@ const ProjectSchema = new mongoose.Schema({
   },
   category: {
     type: String,
-    enum: ['video-editing', 'cgi', 'motion-graphics'],
+    enum: ['video-editing', 'personal-projects', 'motion-graphics'],
     required: true,
   },
   is_enabled: {

@@ -97,7 +97,7 @@ const ProjectForm = ({ projectHookData }) => {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="video-editing">Video Editing</SelectItem>
-              <SelectItem value="cgi">CGI</SelectItem>
+              <SelectItem value="personal-projects">Personal Projects</SelectItem>
               <SelectItem value="motion-graphics">Motion Graphics</SelectItem>
             </SelectContent>
           </Select>

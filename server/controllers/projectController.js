@@ -18,7 +18,7 @@ const createProject = async (req, res) => {
     if (!req.files?.gallery?.[0].mimetype.startsWith('image') && !req.files.thumbnail) {
       return res.status(400).json({ message: 'thumbnail is required.' });
     }
-    const validCategories = ['video-editing', 'cgi', 'motion-graphics'];
+    const validCategories = ['video-editing', 'personal-projects', 'motion-graphics'];
     if (!validCategories.includes(category)) {
       return res.status(400).json({ message: 'Invalid category provided.' });
     }

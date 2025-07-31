@@ -11,7 +11,7 @@ export const PROJECTS_CATEGORIES = [
     },
     {
         id: 3,
-        name: 'CGI',
-        key: 'cgi'
+        name: 'Personal Projects',
+        key: 'personal-projects'
     }
 ];
