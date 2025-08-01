@@ -19,7 +19,7 @@ const ProjectForm = ({ projectHookData }) => {
   const [fileType, setFileType] = useState(null);
   const [showGallery, setShowGallery] = useState(false);
   
-  const { register, handleSubmit, control, formState: { errors }, watch } = useForm({
+  const { register, handleSubmit, control, formState: { errors }, watch, reset } = useForm({
     defaultValues: {
       project_name: "",
       thumbnail: null,
@@ -71,7 +71,7 @@ const ProjectForm = ({ projectHookData }) => {
   
 
   return (
-    <form className='flex flex-col gap-3' onSubmit={handleSubmit(handleFormSubmit)}>
+    <form className='flex flex-col gap-3' onSubmit={handleSubmit((data) => handleFormSubmit(data, reset))}>
       <div className='flex justify-between items-center'>
         <h1 className='text-center font-bold sm:text-2xl text-lg'>Create Project</h1>
         <Controller

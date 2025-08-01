@@ -9,7 +9,8 @@ const useProjectHook = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
-  const handleFormSubmit = (data) => {
+  const handleFormSubmit = (data, formMethods) => {
+    console.log("DATA : ", data);
     const toastId = toast.loading("Project Creation in progress...");
     const formData = new FormData();
     formData.append("is_enabled", data.is_enabled);
@@ -27,6 +28,15 @@ const useProjectHook = () => {
       .unwrap()
       .then(() => {
         toast.success("Project created successfully");
+        
+        // Reset form fields
+        if (formMethods && typeof formMethods === 'function') {
+          formMethods();
+        }
+        
+        // Clear gallery list
+        setGalleryList([]);
+        
         toast.dismiss(toastId);
       })
       .catch((err) => {
@@ -54,11 +64,20 @@ const useProjectHook = () => {
     setGalleryList((prev) => prev.filter((file) => file.name !== name));
   };
 
+  // Dedicated function to reset the form state
+  const resetForm = (formMethods) => {
+    if (formMethods && typeof formMethods === 'function') {
+      formMethods();
+    }
+    setGalleryList([]);
+  };
+
   return {
     galleryList,
     handleFormSubmit,
     handleGalleryChange,
     removeGalleryItem,
+    resetForm,
   };
 };
 
