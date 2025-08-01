@@ -6,7 +6,7 @@ import Contact from '../Contact'
 
 const index = () => {
   return (
-    <div className='min-w-screen min-h-screen w-full h-fit bg-black pt-20 pb-10 space-y-10'>
+    <div className='min-w-screen min-h-screen w-full h-fit bg-black pb-10 space-y-10'>
       <img src={PriceImg} alt="Pricing" className='w-full h-auto' />
       <section className='max-w-7xl mx-auto p-3 space-y-10'>
         <h1 className='text-center text-2xl md:text-3xl text-primary-yellow'>Price Plans</h1>

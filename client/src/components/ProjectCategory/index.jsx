@@ -10,7 +10,7 @@ const ProjectCategory = ({ category }) => {
     queryKey: [category.key],
     queryFn: ({pageParam}) => fetchProjects(category.key, pageParam , 6),
     initialPageParam: 1,
-    getNextPageParam: (lastPage, pages) => {
+    getNextPageParam: (lastPage) => {
       const { page, totalPages } = lastPage;
       return page < totalPages ? page + 1 : undefined;
     },
@@ -28,7 +28,7 @@ const ProjectCategory = ({ category }) => {
       if (entries[0].isIntersecting && hasNextPage) {
         fetchNextPage();
       }
-    }, { threshold: 0.1});
+    }, { threshold: 0.2});
     observer.observe(loaderRef.current);
     return () => {
       observer.disconnect();
