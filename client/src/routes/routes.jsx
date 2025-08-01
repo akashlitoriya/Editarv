@@ -41,7 +41,7 @@ export const routes = [
                 element: <CGI />
             },
             {
-                path: 'projects/cgi',
+                path: 'projects/personal-projects',
                 element: <CGI />
             },
             {
