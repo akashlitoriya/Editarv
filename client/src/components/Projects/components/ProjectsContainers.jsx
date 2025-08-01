@@ -7,7 +7,7 @@ import Gallery from "@common/Gallery";
 const ProjectsContainers = ({ category_key, category_name }) => {
   const { data, isLoading, error } = useQuery({
     queryKey: ["projects", category_key],
-    queryFn: () => fetchProjects(category_key, 1, 4),
+    queryFn: () => fetchProjects(category_key, 1, 3),
   });
 
   return (
@@ -23,7 +23,7 @@ const ProjectsContainers = ({ category_key, category_name }) => {
           View All
         </Link>
       </div>
-      <Gallery data={data} isLoading={isLoading} category_key={category_key} error={error}/>
+      <Gallery data={data?.projects || []} isLoading={isLoading} category_key={category_key} error={error}/>
     </section>
   );
 };

@@ -6,12 +6,12 @@ const ProjectAlbum = React.lazy(() =>
   import("@/common/Gallery/components/ProjectAlbum")
 );
 
-const Gallery = ({ data, isLoading, category_key, error, isShowTitle=false }) => {
+const Gallery = ({ data, isLoading, category_key, error, isFetchingNextPage=false, hasNextPage=false, ref=null, isShowTitle=false, infiniteScroll=false }) => {
   const [currentCard, setCurrentCard] = useState(null);
   const renderCards = useCallback(
     () => (
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {data?.projects?.map((project) => (
+        {data?.map((project) => (
           <ProjectCard
             project={project}
             key={project.project_Id}
@@ -21,7 +21,7 @@ const Gallery = ({ data, isLoading, category_key, error, isShowTitle=false }) =>
         ))}
       </div>
     ),
-    [data?.projects, isShowTitle]
+    [data, isShowTitle]
   );
   return (
     <div className="w-full">
@@ -37,6 +37,15 @@ const Gallery = ({ data, isLoading, category_key, error, isShowTitle=false }) =>
         />
       )}
       {isLoading ? <ProjectEmptyState /> : renderCards()}
+      { infiniteScroll && (
+        <div ref={ref} className="text-white text-center my-4">
+          {isFetchingNextPage
+          ? 'Loading more...'
+          : hasNextPage
+          ? 'Scroll to load more'
+          : 'No more projects'}
+        </div>
+      ) }
     </div>
   );
 };
