@@ -10,7 +10,7 @@ const index = () => {
       <img src={PriceImg} alt="Pricing" className='w-full h-auto' />
       <section className='max-w-7xl mx-auto p-3 space-y-10'>
         <h1 className='text-center text-2xl md:text-3xl text-primary-yellow'>Price Plans</h1>
-        <div className='grid grid-cols-1 md:grid-cols-3 gap-4'>
+        <div className='grid grid-cols-1 md:grid-cols-3 gap-4 [perspective::1000px] [transform-style:preserve-3d]'>
             {
                 PRICING.map((plan) => (
                     <Cards key={plan.id} service={plan}/>
