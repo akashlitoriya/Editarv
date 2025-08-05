@@ -21,9 +21,7 @@ const Cards = ({ service }) => {
         boxShadow: "0 25px 40px rgba(255, 255, 255, 0.3)",
         translateY: -20
       }}
-      whileTap={{
-        translateY: 200
-      }}
+
       transition={{
         duration: 0.4,
         ease: "easeInOut"
