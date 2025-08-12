@@ -1,41 +1,51 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import HeroImg from '@assets/Hero.png';
+import React from "react";
+import { motion } from "motion/react";
+import HeroImg from "@assets/Hero.png";
 
 const index = () => {
   return (
     <div className="w-full h-full pt-16 bg-black flex flex-col items-center justify-center gap-6 z-0 relative">
       {/* Background image with opacity */}
-      <div 
-        className="absolute inset-0 z-0" 
-        style={{ 
+      <div
+        className="absolute inset-0 z-0"
+        style={{
           backgroundImage: `url(${HeroImg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          opacity: 0.1 // 10% opacity
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          opacity: 0.1, // 10% opacity
         }}
       ></div>
       <motion.h1
         initial={{
-          filter: "drop-shadow(0 0 0px #fff)"
-        }} 
+          scale: 0.8,
+          filter: "drop-shadow(0 0 0px #fff) blur(10px)",
+        }}
         animate={{
-          filter: "drop-shadow(0 0 5px #fff)"
+          scale: 1,
+          filter: "drop-shadow(0 0 5px #fff) blur(0px)",
         }}
         transition={{
-          duration: 2,
+          duration: 1,
           repeatType: "reverse",
-          ease: "easeInOut"
+          ease: "easeInOut",
         }}
-        className='sm:text-8xl text-6xl text-white tracking-wider uppercase relative z-10'
+        className="sm:text-8xl text-6xl text-white tracking-wider uppercase relative z-10"
       >
         Editarv
       </motion.h1>
-      <p className='text-primary-yellow text-sm sm:text-lg uppercase relative z-10'>
+      <motion.p
+        initial={{ translateY: -20, scale: 0.8, filter: "blur(10px)" }}
+        animate={{ translateY: 0, scale: 1, filter: "blur(0px)" }}
+        transition={{
+          duration: 0.5,
+          ease: "easeInOut",
+        }}
+        className="text-primary-yellow text-sm sm:text-lg uppercase relative z-10"
+      >
         Motion and 3D works
-      </p>
+      </motion.p>
     </div>
-  )
-}
+  );
+};
 
-export default index
+export default index;
