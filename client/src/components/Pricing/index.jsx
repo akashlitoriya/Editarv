@@ -1,7 +1,7 @@
 import React from 'react'
 import { PRICING } from '@components/Pricing/constants'
 import Cards from '@components/Services/Cards'
-import PriceImg from '@assets/pricing.png'
+import PriceImg from '@assets/pricing.avif'
 import Contact from '../Contact'
 
 const index = () => {

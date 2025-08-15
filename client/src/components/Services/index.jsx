@@ -1,5 +1,5 @@
 import React from 'react'
-import ServiceImg from '@assets/services.png'
+import ServiceImg from '@assets/services.avif'
 import { SERVICES } from '@components/Services/constants'
 import Cards from '@components/Services/Cards'
 
