@@ -16,6 +16,7 @@ const Gallery = ({ data, isLoading, category_key, error, isFetchingNextPage=fals
         variants={containerVariant}
         initial="hidden"
         animate="visible"
+        transition={{ duration: 0.3 }}
       >
         {data?.map((project) => (
           <ProjectCard
