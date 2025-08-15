@@ -1,6 +1,8 @@
 import React, { useState, useCallback } from "react";
 import ProjectEmptyState from "@/common/Gallery/components/ProjectEmptyState";
 import ProjectCard from "@/common/Gallery/components/ProjectCard";
+import { containerVariant } from "@/common/Gallery/animation"
+import { motion } from "motion/react"
 
 const ProjectAlbum = React.lazy(() =>
   import("@/common/Gallery/components/ProjectAlbum")
@@ -10,7 +12,11 @@ const Gallery = ({ data, isLoading, category_key, error, isFetchingNextPage=fals
   const [currentCard, setCurrentCard] = useState(null);
   const renderCards = useCallback(
     () => (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        variants={containerVariant}
+        initial="hidden"
+        animate="visible"
+      >
         {data?.map((project) => (
           <ProjectCard
             project={project}
@@ -19,7 +25,7 @@ const Gallery = ({ data, isLoading, category_key, error, isFetchingNextPage=fals
             cardClassname={isShowTitle ? " h-80" : "h-40"}
           />
         ))}
-      </div>
+      </motion.div>
     ),
     [data, isShowTitle]
   );

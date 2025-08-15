@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react'
 import { motion } from 'motion/react'
+import { itemVariant } from '../animation'
 
 const ProjectCard = ({ project, onClick, cardClassname }) => {
   const renderProject = useMemo(() => {
@@ -11,7 +12,7 @@ const ProjectCard = ({ project, onClick, cardClassname }) => {
   )
   }, [project])
   return (
-    <motion.div onClick={onClick} className={`cursor-pointer ${cardClassname} transition-transform duration-200 relative group`} layoutId={`project-${project.project_Id}`}>
+    <motion.div variants={itemVariant} onClick={onClick} className={`cursor-pointer ${cardClassname} transition-transform duration-200 relative group`} layoutId={`project-${project.project_Id}`}>
       {renderProject}
       <div className="absolute inset-0 group-hover:bg-black/50 rounded-lg transition-all duration-300">
         <h2 className="absolute bottom-2 left-3 text-neutral-300  opacity-0 group-hover:opacity-100 transition-opacity duration-300">{project.name}</h2>

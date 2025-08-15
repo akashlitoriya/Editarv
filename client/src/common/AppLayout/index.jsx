@@ -3,7 +3,7 @@ import Navbar from "@common/Navbar";
 
 const AppLayout = () => {
     return (
-        <div className="w-screen h-screen">
+        <div className="w-screen h-screen bg-black">
             <Navbar />
             <Outlet />
         </div>

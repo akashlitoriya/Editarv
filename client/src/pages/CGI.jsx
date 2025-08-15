@@ -4,7 +4,6 @@ import { useLocation } from 'react-router-dom'
 
 const CGI = () => {
     const category = useLocation().pathname.split('/').pop();
-    console.log(category);
 
   return (
     <div className='min-w-screen w-full min-h-screen bg-black pt-28 pb-5'>
