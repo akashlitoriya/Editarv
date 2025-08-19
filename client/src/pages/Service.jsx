@@ -17,7 +17,7 @@ const Service = () => {
   return (
     <>
       {isSmallDevice && (
-        <ScrollUpObserver to="/" />
+        <ScrollUpObserver to="/projects" />
       )}
       <Services />
     </>
