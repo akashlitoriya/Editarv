@@ -10,6 +10,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import { PROJECT_CATEGORY_LABEL } from '../constants'
 
 const ProjectTable = ({ 
   projects = [], 
@@ -19,63 +20,26 @@ const ProjectTable = ({
   loading = false 
 }) => {
   
-  const renderMedia = (item) => {
+  const renderMedia = (item, fileType) => {
     if (!item) {
       return (
-        <div className="w-12 h-12 bg-gray-200 rounded flex items-center justify-center">
+        <div className="w-fit mx-auto">
           <Image className="w-6 h-6 text-gray-400" />
         </div>
       );
     }
-
-    // If it's a File object (from form)
-    if (item instanceof File) {
-      const url = URL.createObjectURL(item);
-      if (item.type.startsWith('image/')) {
-        return (
-          <img 
-            src={url} 
-            alt="Preview" 
-            className="w-12 h-12 object-cover rounded"
-            onLoad={() => URL.revokeObjectURL(url)}
-          />
-        );
-      } else if (item.type.startsWith('video/')) {
-        return (
-          <div className="w-12 h-12 bg-gray-100 rounded flex items-center justify-center relative">
-            <Video className="w-6 h-6 text-gray-600" />
-          </div>
-        );
-      }
-    }
-    
-    // If it's a URL string (from server)
-    if (typeof item === 'string') {
+    if (fileType === "video") {
       return (
-        <img 
-          src={item} 
-          alt="Preview" 
-          className="w-12 h-12 object-cover rounded"
-        />
+        <div className="w-fit mx-auto">
+          <video src={item.url} className="h-12 rounded" />
+        </div>
       );
     }
-    
-    // If it's an object with url/path property
-    if (item.url || item.path) {
-      return (
-        <img 
-          src={item.url || item.path} 
-          alt="Preview" 
-          className="w-12 h-12 object-cover rounded"
-        />
-      );
-    }
-
     return (
-      <div className="w-12 h-12 bg-gray-200 rounded flex items-center justify-center">
-        <Image className="w-6 h-6 text-gray-400" />
+      <div className='w-fit mx-auto'>
+        <img src={item.url} className='h-12 rounded' />
       </div>
-    );
+    )
   };
 
   const ActionMenu = ({ project }) => (
@@ -142,7 +106,7 @@ const ProjectTable = ({
         <TableHeader>
           <TableRow>
             <TableHead className="text-center">Project Name</TableHead>
-            <TableHead className="text-center">Thumbnail</TableHead>
+            <TableHead className="text-center">Project Category</TableHead>
             <TableHead className="text-center">Gallery Preview</TableHead>
             <TableHead className="text-center">Actions</TableHead>
           </TableRow>
@@ -150,7 +114,7 @@ const ProjectTable = ({
       <TableBody>
         {projects.length === 0 ? (
           <TableRow>
-            <TableCell colSpan={4} className="text-center py-8 text-gray-500">
+            <TableCell colSpan={5} className="text-center py-8 text-gray-500">
               No projects found
             </TableCell>
           </TableRow>
@@ -158,15 +122,16 @@ const ProjectTable = ({
           projects.map((project, index) => (
             <TableRow key={project.id || index}>
               <TableCell className="font-medium">
-                {project.name || project.project_name || 'Untitled Project'}
+                <span>{project.name || project.project_name || 'Untitled Project'}</span>
+                <span className={`text-xs ml-2 px-2 py-0.5 rounded-full border ${project.is_enabled ? 'border-green-500 bg-green-100 text-green-800' : 'border-yellow-500 bg-yellow-100 text-yellow-800'}`}>{project.is_enabled ? 'Live': 'Draft'}</span>
               </TableCell>
-              <TableCell>
-                {renderMedia(project.thumbnail)}
+              <TableCell className="text-center">
+                {PROJECT_CATEGORY_LABEL[project.category] ? PROJECT_CATEGORY_LABEL[project.category] : project.category.toUpperCase()}
               </TableCell>
-              <TableCell>
-                {renderMedia(project.gallery?.[0] || project.galleryList?.[0])}
+              <TableCell className="text-center">
+                {renderMedia(project.gallery?.[0], project.file_type)}
               </TableCell>
-              <TableCell className="text-right">
+              <TableCell className="object-center">
                 <ActionMenu project={project} />
               </TableCell>
             </TableRow>

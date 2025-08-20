@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { createProject } from "@api/projects"
+import { createProject, getProjects } from "@api/projects"
 
 const sliceName = "ProjectSlice";
 
@@ -12,6 +12,17 @@ export const createNewProject = createAsyncThunk(
             return rejectWithValue(err.response);
         }
     }
+);
+
+export const getAllProjects = createAsyncThunk(
+    `${sliceName}/getAllProjects`,
+    async (_, { rejectWithValue }) => {
+        try {
+            return await getProjects();
+        } catch (err) {
+            return rejectWithValue(err.response);
+        }
+    }
 )
 
 const projectSlice = createSlice({
@@ -19,7 +30,8 @@ const projectSlice = createSlice({
     initialState: {
         loading: false,
         errMsg: null,
-        projectDetails: null
+        projectDetails: null,
+        allProjects: [],
     },
     reducers: {
 
@@ -36,10 +48,22 @@ const projectSlice = createSlice({
         builder.addCase(createNewProject.rejected, (state, { payload }) => {
             state.loading = false;
             state.errMsg = payload.data;
-        })
+        });
+
+        builder.addCase(getAllProjects.pending, (state) => {
+            state.loading = true;
+            state.errMsg = null;
+        });
+        builder.addCase(getAllProjects.fulfilled, (state, { payload }) => {
+            state.loading = false;
+            state.allProjects = payload.data.projects;
+        });
+        builder.addCase(getAllProjects.rejected, (state, { payload }) => {
+            state.loading = false;
+            state.errMsg = payload.data;
+        });
     }
 });
 
-export const { } = projectSlice.actions;
 export default projectSlice.reducer;
 

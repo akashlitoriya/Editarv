@@ -4,3 +4,7 @@ import Apis from "@api/index";
 export const createProject = async(data) => {
     return await apiConnector("POST", Apis.createProject, data);
 }
+
+export const getProjects = async() => {
+    return await apiConnector("GET", Apis.fetchProjects);
+}
