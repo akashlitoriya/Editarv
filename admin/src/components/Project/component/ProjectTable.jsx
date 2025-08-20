@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react'
 import { Table, TableBody, TableHeader, TableHead, TableCell, TableRow } from '@/components/ui/table'
 import { MoreHorizontal, Image, Video } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -11,6 +11,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { PROJECT_CATEGORY_LABEL } from '../constants'
+import GalleryModal from './GalleryModal'
 
 const ProjectTable = ({ 
   projects = [], 
@@ -19,6 +20,63 @@ const ProjectTable = ({
   onView = () => {},
   loading = false 
 }) => {
+  const [modalState, setModalState] = useState({
+    isVisible: false,
+    galleryItem: null,
+    fileType: null,
+    position: { x: 0, y: 0 }
+  });
+  const [hideTimeout, setHideTimeout] = useState(null);
+
+  const handleGalleryHover = (event, galleryItem, fileType) => {
+    if (!galleryItem) return;
+    
+    // Clear any existing timeout
+    if (hideTimeout) {
+      clearTimeout(hideTimeout);
+      setHideTimeout(null);
+    }
+    
+    const rect = event.currentTarget.getBoundingClientRect();
+    setModalState({
+      isVisible: true,
+      galleryItem,
+      fileType,
+      position: {
+        x: rect.left + rect.width / 2,
+        y: rect.top - 10
+      }
+    });
+  };
+
+  const handleGalleryLeave = () => {
+    // Add a delay before hiding the modal
+    const timeout = setTimeout(() => {
+      setModalState(prev => ({ ...prev, isVisible: false }));
+    }, 300); // 300ms delay
+    setHideTimeout(timeout);
+  };
+
+  const handleModalEnter = () => {
+    // Clear the timeout if user hovers over the modal
+    if (hideTimeout) {
+      clearTimeout(hideTimeout);
+      setHideTimeout(null);
+    }
+  };
+
+  const handleModalLeave = () => {
+    setModalState(prev => ({ ...prev, isVisible: false }));
+  };
+
+  // Cleanup timeout on unmount
+  useEffect(() => {
+    return () => {
+      if (hideTimeout) {
+        clearTimeout(hideTimeout);
+      }
+    };
+  }, [hideTimeout]);
   
   const renderMedia = (item, fileType) => {
     if (!item) {
@@ -28,18 +86,27 @@ const ProjectTable = ({
         </div>
       );
     }
-    if (fileType === "video") {
-      return (
-        <div className="w-fit mx-auto">
-          <video src={item.url} className="h-12 rounded" />
-        </div>
-      );
-    }
-    return (
+    
+    const mediaElement = fileType === "video" ? (
+      <div className="w-fit mx-auto">
+        <video src={item.url} className="h-12 rounded" />
+      </div>
+    ) : (
       <div className='w-fit mx-auto'>
         <img src={item.url} className='h-12 rounded' />
       </div>
-    )
+    );
+
+    return (
+      <div
+        className="cursor-pointer transition-all duration-200 hover:scale-105 rounded-lg relative group"
+        onMouseEnter={(e) => handleGalleryHover(e, item, fileType)}
+        onMouseLeave={handleGalleryLeave}
+        title="Hover to preview gallery"
+      >
+        {mediaElement} 
+      </div>
+    );
   };
 
   const ActionMenu = ({ project }) => (
@@ -102,6 +169,15 @@ const ProjectTable = ({
       </Table>
     );
   }    return (
+    <>
+      <GalleryModal
+        galleryItem={modalState.galleryItem}
+        fileType={modalState.fileType}
+        isVisible={modalState.isVisible}
+        position={modalState.position}
+        onMouseEnter={handleModalEnter}
+        onMouseLeave={handleModalLeave}
+      />
       <Table className="w-full bg-accent rounded">
         <TableHeader>
           <TableRow>
@@ -139,6 +215,7 @@ const ProjectTable = ({
         )}
       </TableBody>
     </Table>
+    </>
   )
 }
 
