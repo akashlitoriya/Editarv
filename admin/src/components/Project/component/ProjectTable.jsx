@@ -16,9 +16,11 @@ import Modal from "@/components/Modal";
 import { useDispatch } from "react-redux";
 import { removeProject } from "@/components/Project/slice/index"
 import toast from "react-hot-toast";
+import { useNavigate } from "react-router-dom";
 
 const ProjectTable = ({ projects = [], loading = false }) => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const [modalState, setModalState] = useState({
     isVisible: false,
     galleryItem: null,
@@ -79,9 +81,21 @@ const ProjectTable = ({ projects = [], loading = false }) => {
   const handleDeleteConfirm = () => {
     const toastId = toast.loading("Deleting project...");
     if (deleteModalProps.project) {
-      dispatch(removeProject(deleteModalProps.project.project_Id));
-      toast.dismiss(toastId);
-      toast.success("Project deleted successfully");
+      dispatch(removeProject(deleteModalProps.project.project_Id))
+        .unwrap()
+        .then(() => {
+          toast.dismiss(toastId);
+          toast.success("Project deleted successfully");
+        })
+        .catch((err) => {
+          toast.dismiss(toastId);
+          if (err.status === 401) {
+            toast.error("Session expired. Please login again.");
+            navigate("/login");
+          } else {
+            toast.error(err?.data?.message || "Failed to delete project");
+          }
+        });
     }
     setDeleteModalProps({ isVisible: false, project: null });
   };

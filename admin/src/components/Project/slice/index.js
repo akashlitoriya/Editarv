@@ -1,5 +1,6 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
-import { createProject, getProjects, deleteProject } from "@api/projects"
+import { createProject, getProjects, deleteProject } from "@api/projects";
+import { handleAPIError } from "@/utils/auth";
 
 const sliceName = "ProjectSlice";
 
@@ -9,6 +10,9 @@ export const createNewProject = createAsyncThunk(
         try{
             return await createProject(data);
         } catch (err) {
+            if (err.response && err.response.status === 401) {
+                handleAPIError(err, false);
+            }
             return rejectWithValue(err.response);
         }
     }
@@ -20,6 +24,9 @@ export const getAllProjects = createAsyncThunk(
         try {
             return await getProjects();
         } catch (err) {
+            if (err.response && err.response.status === 401) {
+                handleAPIError(err, false);
+            }
             return rejectWithValue(err.response);
         }
     }
@@ -29,8 +36,13 @@ export const removeProject = createAsyncThunk(
     `${sliceName}/removeProject`,
     async (projectId, { rejectWithValue }) => {
         try {
-            return await deleteProject(projectId);
+            const response = await deleteProject(projectId);
+            return { ...response, projectId }; // Include projectId in response for state update
         } catch (err) {
+            // Handle authentication errors
+            if (err.response && err.response.status === 401) {
+                handleAPIError(err, false); // Don't show toast, let component handle it
+            }
             return rejectWithValue(err.response);
         }
     }
@@ -80,7 +92,10 @@ const projectSlice = createSlice({
         });
         builder.addCase(removeProject.fulfilled, (state, { payload }) => {
             state.loading = false;
-            state.allProjects = state.allProjects.filter(project => project.id !== payload.data.id);
+            // Remove project from state using project_Id
+            state.allProjects = state.allProjects.filter(
+                project => project.project_Id !== payload.projectId
+            );
         });
         builder.addCase(removeProject.rejected, (state, { payload }) => {
             state.loading = false;
