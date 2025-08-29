@@ -8,3 +8,7 @@ export const createProject = async(data) => {
 export const getProjects = async() => {
     return await apiConnector("GET", Apis.fetchProjects);
 }
+
+export const deleteProject = async (projectId) => {
+    return await apiConnector("DELETE", `${Apis.fetchProjects}/${projectId}`);
+}

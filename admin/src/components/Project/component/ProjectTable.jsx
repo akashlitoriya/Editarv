@@ -1,42 +1,42 @@
-import React, { useState, useEffect } from 'react'
-import { Table, TableBody, TableHeader, TableHead, TableCell, TableRow } from '@/components/ui/table'
-import { MoreHorizontal, Image, Video } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import React, { useState, useEffect } from "react";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { PROJECT_CATEGORY_LABEL } from '../constants'
-import GalleryModal from './GalleryModal'
+  Table,
+  TableBody,
+  TableHeader,
+  TableHead,
+  TableCell,
+  TableRow,
+} from "@/components/ui/table";
+import { Image } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { PROJECT_CATEGORY_LABEL } from "../constants";
+import GalleryModal from "./GalleryModal";
+import { RiDeleteBin2Line } from "react-icons/ri";
+import Modal from "@/components/Modal";
+import { useDispatch } from "react-redux";
+import { removeProject } from "@/components/Project/slice/index"
+import toast from "react-hot-toast";
 
-const ProjectTable = ({ 
-  projects = [], 
-  onEdit = () => {}, 
-  onDelete = () => {}, 
-  onView = () => {},
-  loading = false 
-}) => {
+const ProjectTable = ({ projects = [], loading = false }) => {
+  const dispatch = useDispatch();
   const [modalState, setModalState] = useState({
     isVisible: false,
     galleryItem: null,
     fileType: null,
-    position: { x: 0, y: 0 }
+    position: { x: 0, y: 0 },
   });
   const [hideTimeout, setHideTimeout] = useState(null);
+  const [deleteModalProps, setDeleteModalProps] = useState({});
 
   const handleGalleryHover = (event, galleryItem, fileType) => {
     if (!galleryItem) return;
-    
+
     // Clear any existing timeout
     if (hideTimeout) {
       clearTimeout(hideTimeout);
       setHideTimeout(null);
     }
-    
+
     const rect = event.currentTarget.getBoundingClientRect();
     setModalState({
       isVisible: true,
@@ -44,15 +44,15 @@ const ProjectTable = ({
       fileType,
       position: {
         x: rect.left + rect.width / 2,
-        y: rect.top - 10
-      }
+        y: rect.top - 10,
+      },
     });
   };
 
   const handleGalleryLeave = () => {
     // Add a delay before hiding the modal
     const timeout = setTimeout(() => {
-      setModalState(prev => ({ ...prev, isVisible: false }));
+      setModalState((prev) => ({ ...prev, isVisible: false }));
     }, 300); // 300ms delay
     setHideTimeout(timeout);
   };
@@ -66,7 +66,24 @@ const ProjectTable = ({
   };
 
   const handleModalLeave = () => {
-    setModalState(prev => ({ ...prev, isVisible: false }));
+    setModalState((prev) => ({ ...prev, isVisible: false }));
+  };
+
+  const handleDelete = (project) => {
+    setDeleteModalProps({
+      isVisible: true,
+      project,
+    });
+  };  
+
+  const handleDeleteConfirm = () => {
+    const toastId = toast.loading("Deleting project...");
+    if (deleteModalProps.project) {
+      dispatch(removeProject(deleteModalProps.project.project_Id));
+      toast.dismiss(toastId);
+      toast.success("Project deleted successfully");
+    }
+    setDeleteModalProps({ isVisible: false, project: null });
   };
 
   // Cleanup timeout on unmount
@@ -77,7 +94,7 @@ const ProjectTable = ({
       }
     };
   }, [hideTimeout]);
-  
+
   const renderMedia = (item, fileType) => {
     if (!item) {
       return (
@@ -86,16 +103,17 @@ const ProjectTable = ({
         </div>
       );
     }
-    
-    const mediaElement = fileType === "video" ? (
-      <div className="w-fit mx-auto">
-        <video src={item.url} className="h-12 rounded" />
-      </div>
-    ) : (
-      <div className='w-fit mx-auto'>
-        <img src={item.url} className='h-12 rounded' />
-      </div>
-    );
+
+    const mediaElement =
+      fileType === "video" ? (
+        <div className="w-fit mx-auto">
+          <video src={item.url} className="h-12 rounded" />
+        </div>
+      ) : (
+        <div className="w-fit mx-auto">
+          <img src={item.url} className="h-12 rounded" />
+        </div>
+      );
 
     return (
       <div
@@ -104,37 +122,17 @@ const ProjectTable = ({
         onMouseLeave={handleGalleryLeave}
         title="Hover to preview gallery"
       >
-        {mediaElement} 
+        {mediaElement}
       </div>
     );
   };
 
   const ActionMenu = ({ project }) => (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" className="h-8 w-8 p-0">
-          <span className="sr-only">Open menu</span>
-          <MoreHorizontal className="h-4 w-4" />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuLabel>Actions</DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={() => onView(project)}>
-          View project
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => onEdit(project)}>
-          Edit project
-        </DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuItem 
-          className="text-red-600"
-          onClick={() => onDelete(project)}
-        >
-          Delete project
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <div>
+      <Button className={"cursor-pointer"} variant="ghost" onClick={() => handleDelete(project)}>
+        <RiDeleteBin2Line className="text-red-600 text-3xl" />
+      </Button>
+    </div>
   );
 
   if (loading) {
@@ -168,7 +166,8 @@ const ProjectTable = ({
         </TableBody>
       </Table>
     );
-  }    return (
+  }
+  return (
     <>
       <GalleryModal
         galleryItem={modalState.galleryItem}
@@ -187,36 +186,55 @@ const ProjectTable = ({
             <TableHead className="text-center">Actions</TableHead>
           </TableRow>
         </TableHeader>
-      <TableBody>
-        {projects.length === 0 ? (
-          <TableRow>
-            <TableCell colSpan={5} className="text-center py-8 text-gray-500">
-              No projects found
-            </TableCell>
-          </TableRow>
-        ) : (
-          projects.map((project, index) => (
-            <TableRow key={project.id || index}>
-              <TableCell className="font-medium">
-                <span>{project.name || project.project_name || 'Untitled Project'}</span>
-                <span className={`text-xs ml-2 px-2 py-0.5 rounded-full border ${project.is_enabled ? 'border-green-500 bg-green-100 text-green-800' : 'border-yellow-500 bg-yellow-100 text-yellow-800'}`}>{project.is_enabled ? 'Live': 'Draft'}</span>
-              </TableCell>
-              <TableCell className="text-center">
-                {PROJECT_CATEGORY_LABEL[project.category] ? PROJECT_CATEGORY_LABEL[project.category] : project.category.toUpperCase()}
-              </TableCell>
-              <TableCell className="text-center">
-                {renderMedia(project.gallery?.[0], project.file_type)}
-              </TableCell>
-              <TableCell className="object-center">
-                <ActionMenu project={project} />
+        <TableBody>
+          {projects.length === 0 ? (
+            <TableRow>
+              <TableCell colSpan={5} className="text-center py-8 text-gray-500">
+                No projects found
               </TableCell>
             </TableRow>
-          ))
-        )}
-      </TableBody>
-    </Table>
+          ) : (
+            projects.map((project, index) => (
+              <TableRow key={project.id || index}>
+                <TableCell className="font-medium">
+                  <span>
+                    {project.name || project.project_name || "Untitled Project"}
+                  </span>
+                  <span
+                    className={`text-xs ml-2 px-2 py-0.5 rounded-full border ${
+                      project.is_enabled
+                        ? "border-green-500 bg-green-100 text-green-800"
+                        : "border-yellow-500 bg-yellow-100 text-yellow-800"
+                    }`}
+                  >
+                    {project.is_enabled ? "Live" : "Draft"}
+                  </span>
+                </TableCell>
+                <TableCell className="text-center">
+                  {PROJECT_CATEGORY_LABEL[project.category]
+                    ? PROJECT_CATEGORY_LABEL[project.category]
+                    : project.category.toUpperCase()}
+                </TableCell>
+                <TableCell className="text-center">
+                  {renderMedia(project.gallery?.[0], project.file_type)}
+                </TableCell>
+                <TableCell className="object-center">
+                  <ActionMenu project={project} />
+                </TableCell>
+              </TableRow>
+            ))
+          )}
+        </TableBody>
+      </Table>
+      <Modal
+        showModal={deleteModalProps.isVisible}
+        heading="Confirm Deletion"
+        subheading={`Are you sure you want to delete the project "${deleteModalProps.project?.name}"?`}
+        handleCancel={() => setDeleteModalProps({ isVisible: false })}
+        handleSubmit={() => handleDeleteConfirm(deleteModalProps.project)}
+      />
     </>
-  )
-}
+  );
+};
 
-export default ProjectTable
+export default ProjectTable;
