@@ -20,9 +20,9 @@ export const createNewProject = createAsyncThunk(
 
 export const getAllProjects = createAsyncThunk(
     `${sliceName}/getAllProjects`,
-    async (_, { rejectWithValue }) => {
+    async ({ page = 1, limit = 10 } = {}, { rejectWithValue }) => {
         try {
-            return await getProjects();
+            return await getProjects(page, limit);
         } catch (err) {
             if (err.response && err.response.status === 401) {
                 handleAPIError(err, false);
@@ -55,6 +55,12 @@ const projectSlice = createSlice({
         errMsg: null,
         projectDetails: null,
         allProjects: [],
+        pagination: {
+            total: 0,
+            page: 1,
+            limit: 10,
+            totalPages: 0
+        },
     },
     reducers: {
 
@@ -80,6 +86,12 @@ const projectSlice = createSlice({
         builder.addCase(getAllProjects.fulfilled, (state, { payload }) => {
             state.loading = false;
             state.allProjects = payload.data.projects;
+            state.pagination = {
+                total: payload.data.total,
+                page: payload.data.page,
+                limit: payload.data.limit,
+                totalPages: payload.data.totalPages
+            };
         });
         builder.addCase(getAllProjects.rejected, (state, { payload }) => {
             state.loading = false;

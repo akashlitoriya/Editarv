@@ -18,7 +18,7 @@ import { removeProject } from "@/components/Project/slice/index"
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 
-const ProjectTable = ({ projects = [], loading = false }) => {
+const ProjectTable = ({ projects = [], loading = false, onRefresh = null }) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [modalState, setModalState] = useState({
@@ -86,6 +86,10 @@ const ProjectTable = ({ projects = [], loading = false }) => {
         .then(() => {
           toast.dismiss(toastId);
           toast.success("Project deleted successfully");
+          // Refresh the projects list if callback provided
+          if (onRefresh) {
+            onRefresh();
+          }
         })
         .catch((err) => {
           toast.dismiss(toastId);
