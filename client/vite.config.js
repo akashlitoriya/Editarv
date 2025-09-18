@@ -7,7 +7,8 @@ import { fileURLToPath, URL } from 'node:url'
 export default defineConfig({
   plugins: [react(), tailwindcss()],
   server: {
-    port: 5174
+    port: 5174,
+    host: true
   },
   resolve: {
     alias: {
