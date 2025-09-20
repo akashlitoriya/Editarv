@@ -32,7 +32,6 @@ const Pricing = () => {
         </div>
         
       </section>
-      <Contact />
     </div>
     {isSmallDevice && (
       <Observer to='/about' />
