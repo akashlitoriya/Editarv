@@ -6,7 +6,7 @@ import ContactForm from '@components/Contact/components/ContactForm'
 const Contact = () => {
   return (
     <motion.section 
-      className='h-full w-full flex justify-center items-center'
+      className='h-screen w-full flex justify-center items-center'
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6 }}
