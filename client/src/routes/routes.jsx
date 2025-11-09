@@ -1,6 +1,11 @@
 import AppLayout from "@common/AppLayout";
-import LandingPage from "@pages/LandingPage";
+import HomePage from "@pages/Home"
+import ProjectsPage from "@pages/Projects";
 import CGI from "@pages/CGI";
+import Service from "@pages/Service";
+import PricingPage from "@pages/Pricing";
+import ContactPage from "@pages/Contact";
+import AboutPage from "@pages/About";
 
 export const routes = [
     {
@@ -9,7 +14,27 @@ export const routes = [
         children: [
             {
                 path: '',
-                element: <LandingPage />
+                element: <HomePage />
+            },
+            {
+                path: 'services',
+                element: <Service />
+            },
+            {
+                path: 'projects',
+                element: <ProjectsPage />
+            },
+            {
+                path: 'pricing',
+                element: <PricingPage />
+            },
+            {
+                path: 'about',
+                element: <AboutPage />
+            },
+            {
+                path: 'contact',
+                element: <ContactPage />
             },
             {
                 path: 'projects/video-editing',
