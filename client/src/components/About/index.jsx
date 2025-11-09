@@ -3,9 +3,17 @@ import { motion } from "motion/react";
 import AboutImage from '@assets/about.avif';
 import DeskSetup from '@assets/Desksetup.avif';
 import { ABOUT_CONTENT, EXPERTISE, BRANDS } from "./constants";
-import { Link } from "react-router-dom";
 
 const About = () => {
+  const handleContactClick = (e) => {
+    e.preventDefault();
+    const element = document.getElementById('contact');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.history.pushState(null, '', '#contact');
+    }
+  };
+
   return (
     <motion.div 
       className="min-w-screen min-h-screen px-4 h-fit w-full bg-black pb-10 space-y-10"
@@ -144,7 +152,7 @@ const About = () => {
           viewport={{ once: true, amount: 0.3 }}
         >
             <h1 className="text-sm md:text-lg text-primary-white text-center">I am very excited to work next with your ideas.</h1>
-            <Link to="/contact" className="px-6 py-3 w-full bg-primary-yellow text-white text-center font-semibold rounded-lg hover:bg-yellow-600 transition">Get in Touch</Link>
+            <button onClick={handleContactClick} className="px-6 py-3 w-full bg-primary-yellow text-white text-center font-semibold rounded-lg hover:bg-yellow-600 transition">Get in Touch</button>
         </motion.section>
       </section>
     </motion.div>
