@@ -1,8 +1,7 @@
 import { navLinks } from "@common/Navbar/constants";
-import { useLocation } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { RxCross2 } from "react-icons/rx";
 import { motion } from "motion/react";
-import { useState, useEffect } from "react";
 
 const containerVariants = {
   enter: {
@@ -37,69 +36,17 @@ const itemVariants = {
 };
 
 const NavLinks = ({ isOpen, toggleMenu }) => {
+  const navigate = useNavigate();
   const location = useLocation();
-  const [activeSection, setActiveSection] = useState("home");
-
-  // Detect which section is currently in view
-  useEffect(() => {
-    const observerOptions = {
-      root: null,
-      rootMargin: '-50% 0px -50% 0px',
-      threshold: 0
-    };
-
-    const observerCallback = (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveSection(entry.target.id);
-        }
-      });
-    };
-
-    const observer = new IntersectionObserver(observerCallback, observerOptions);
-
-    // Observe all sections
-    const sections = ['home', 'projects', 'services', 'pricing', 'about', 'contact'];
-    sections.forEach((sectionId) => {
-      const element = document.getElementById(sectionId);
-      if (element) {
-        observer.observe(element);
-      }
-    });
-
-    return () => {
-      sections.forEach((sectionId) => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          observer.unobserve(element);
-        }
-      });
-    };
-  }, [location]);
 
   const isActive = (path) => {
-    // Check if we're on the landing page
-    if (location.pathname === '/') {
-      return activeSection === path;
-    }
-    return false;
-  };
+    return location.pathname === `/${path}`;
+  }
 
-  const handleLinkClick = (e, path) => {
-    e.preventDefault();
-    
-    // Close mobile menu
+  const handleLinkClick = (path) => {
+    navigate(path);
     toggleMenu();
-    
-    // Scroll to section
-    const element = document.getElementById(path);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      // Update URL hash without triggering navigation
-      window.history.pushState(null, '', `#${path}`);
-    }
   };
-
   return (
     <section
       className={`w-screen md:w-fit h-screen md:h-full absolute md:static top-0 ${
@@ -117,8 +64,8 @@ const NavLinks = ({ isOpen, toggleMenu }) => {
           <motion.li
             key={link.name}
             variants={itemVariants}
-            className={`uppercase cursor-pointer text-sm w-full md:w-fit text-center hover:bg-gray-800 md:hover:text-primary-yellow md:hover:bg-transparent p-4 md:p-2 transition-colors duration-300 ${isActive(link.path) ? "text-primary-yellow" : " text-white"} ${link.name === "Home" && location.pathname === '/' ? "md:hidden" : ""}`}
-            onClick={(e) => handleLinkClick(e, link.path)}
+            className={`uppercase cursor-pointer text-sm w-full md:w-fit text-center hover:bg-gray-800 md:hover:text-primary-yellow md:hover:bg-transparent p-4 md:p-2 transition-colors duration-300 ${isActive(link.path) ? "text-primary-yellow" : " text-white"} ${link.name === "Home" ? "hidden" : ""}`}
+            onClick={()=> handleLinkClick(link.path)}
           >
             {link.name}
           </motion.li>
