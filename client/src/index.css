@@ -7,27 +7,32 @@ html {
   scroll-behavior: smooth;
 }
 
-/* Scroll snap for snappy sections (optional) */
+/* Scroll snap for snappy sections */
 .scroll-container {
   scroll-snap-type: y mandatory;
-  overflow-y: scroll;
+  overflow-y: auto;
   height: 100vh;
+  overflow-x: hidden;
 }
 
 .scroll-section {
   scroll-snap-align: start;
-  scroll-snap-stop: always;
+  scroll-snap-stop: normal;
 }
 
 /* Account for fixed navbar */
 .scroll-section {
-  scroll-margin-top: 4rem;
+  scroll-padding-top: 4rem;
 }
 
-/* Disable scroll snap on mobile for better compatibility */
+/* Enable scroll snap on all devices for snappy behavior */
 @media (max-width: 768px) {
   .scroll-container {
-    scroll-snap-type: none;
+    scroll-snap-type: y proximity;
+  }
+  
+  .scroll-section {
+    scroll-snap-align: start;
   }
 }
 
