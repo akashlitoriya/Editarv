@@ -18,15 +18,5 @@ export const PRICING = [
             "Social media motion assets"
         ],
         tag: "Starts from: ₹X,XXX — based on length & complexity"
-    },
-    {
-        id: 3,
-        title: "CGI & Visual Effects",
-        features: [
-            "3D modeling, rendering, and compositing",
-            "Green screen cleanups, particle effects, simulations",
-            "Product visualization and conceptual CGI"
-        ],
-        tag: "Starts from: ₹X,XXX — based on length & complexity"
     }
 ]

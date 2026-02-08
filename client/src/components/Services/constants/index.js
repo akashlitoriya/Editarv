@@ -21,7 +21,7 @@ export const SERVICES = [
     },
     {
         id: 3,
-        title: "3D Animation",
+        title: "Content Creation",
         description: "Transform your raw footage into captivating stories",
         features: [
             "Professional cuts, transitions, sound sync, and pacing",
