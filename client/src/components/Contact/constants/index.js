@@ -10,7 +10,7 @@ export const CONTACT_LINKS = [
     {
         id: 'whatsapp',
         icon: FaWhatsapp,
-        link: 'https://wa.me/1234567890'
+        link: 'https://wa.me/7048947650'
     }
     // {
     //     id: 'twitter',
