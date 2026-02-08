@@ -1,5 +1,5 @@
 import { MdOutlineMailOutline } from "react-icons/md";
-import { FaXTwitter, FaInstagram, FaLinkedinIn, FaBehance, FaWhatsapp } from "react-icons/fa6";
+import { FaWhatsapp } from "react-icons/fa6";
 
 export const CONTACT_LINKS = [
     {
@@ -12,24 +12,4 @@ export const CONTACT_LINKS = [
         icon: FaWhatsapp,
         link: 'https://wa.me/7048947650'
     }
-    // {
-    //     id: 'twitter',
-    //     icon: FaXTwitter,
-    //     link: 'https://twitter.com/example'
-    // },
-    // {
-    //     id: 'instagram',
-    //     icon: FaInstagram,
-    //     link: 'https://instagram.com/example'
-    // },
-    // {
-    //     id: 'linkedin',
-    //     icon: FaLinkedinIn,
-    //     link: 'https://linkedin.com/in/example'
-    // },
-    // {
-    //     id: 'behance',
-    //     icon: FaBehance,
-    //     link: 'https://behance.net/example'
-    // }
 ];
