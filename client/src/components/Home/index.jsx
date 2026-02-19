@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "motion/react";
 import HeroImg from "@assets/Hero.png";
+import BgAnimation from '@assets/bg.mp4'
 
 const Home = () => {
   return (
@@ -8,14 +9,27 @@ const Home = () => {
       {/* Background image with opacity */}
       <div
         className="absolute inset-0 z-0"
-        style={{
-          backgroundImage: `url(${HeroImg})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          opacity: 0.1, // 10% opacity
-        }}
-      ></div>
-      <motion.h1
+        // style={{
+        //   backgroundImage: `url(${HeroImg})`,
+        //   backgroundSize: "cover",
+        //   backgroundPosition: "center",
+        //   opacity: 0.1, // 10% opacity
+        // }}
+      >
+        <video
+          src={BgAnimation}
+          autoPlay
+          loop
+          muted
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            opacity: 1, // 10% opacity
+          }}
+        />
+      </div>
+      {/* <motion.h1
         initial={{
           scale: 0.8,
           filter: "drop-shadow(0 0 0px #fff) blur(10px)",
@@ -43,7 +57,7 @@ const Home = () => {
         className="text-primary-yellow text-sm sm:text-lg uppercase relative z-10"
       >
         Motion and 3D works
-      </motion.p>
+      </motion.p> */}
     </div>
   );
 };
